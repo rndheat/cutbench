@@ -1,0 +1,48 @@
+{
+  "name": "cutbench",
+  "productName": "Cutbench",
+  "version": "1.0.1",
+  "private": true,
+  "description": "캐릭터 시트 커터",
+  "author": "Cutbench",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "app.cutbench.desktop",
+    "productName": "Cutbench",
+    "executableName": "Cutbench",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "pinokio.cjs",
+      "dist/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "Cutbench-portable.exe"
+    },
+    "mac": {
+      "target": [
+        "zip"
+      ],
+      "identity": null,
+      "artifactName": "Cutbench-mac-${arch}.zip"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}
